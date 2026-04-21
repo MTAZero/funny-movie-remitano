@@ -16,7 +16,10 @@ describe('bootstrap', () => {
 
   it('creates the app and listens on port 3000 by default', async () => {
     const listen = jest.fn().mockResolvedValue(undefined);
-    (NestFactory.create as jest.Mock).mockResolvedValue({ listen });
+    (NestFactory.create as jest.Mock).mockResolvedValue({
+      listen,
+      useGlobalPipes: jest.fn().mockReturnThis(),
+    });
 
     await bootstrap();
 
@@ -28,7 +31,10 @@ describe('bootstrap', () => {
     const previous = process.env.PORT;
     process.env.PORT = '4000';
     const listen = jest.fn().mockResolvedValue(undefined);
-    (NestFactory.create as jest.Mock).mockResolvedValue({ listen });
+    (NestFactory.create as jest.Mock).mockResolvedValue({
+      listen,
+      useGlobalPipes: jest.fn().mockReturnThis(),
+    });
 
     await bootstrap();
 

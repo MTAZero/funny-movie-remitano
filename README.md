@@ -50,6 +50,8 @@ cd web && npm install && npm run dev
 - API mặc định (Nest): `http://localhost:3000` (có thể đổi trong `api`).
 - Vite dev server: URL in ra terminal (thường `http://localhost:5173`).
 
+**Auth (API):** `POST /auth/register` (201), `POST /auth/login` (200) — body JSON `{ "email", "password" }`, trả `{ access_token, user }`. `GET /auth/me` cần header `Authorization: Bearer <token>`.
+
 ## Quy ước code
 
 Xem [CODING_CONVENTIONS.md](./CODING_CONVENTIONS.md).

@@ -71,11 +71,11 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 4 — API: Auth
 
-- [ ] **4.1** bcrypt hash password; không lưu plaintext.
-- [ ] **4.2** Đăng ký / đăng nhập; trả **JWT** (hoặc cookie httpOnly nếu bạn chọn).
-- [ ] **4.3** Guard + strategy (passport-jwt hoặc tương đương).
-- [ ] **4.4** DTO + `class-validator` cho mọi body query cần thiết.
-- [ ] **4.5** Unit test AuthService; integration test: register → login → gọi route protected.
+- [x] **4.1** bcrypt hash password; không lưu plaintext.
+- [x] **4.2** Đăng ký / đăng nhập; trả **JWT** (hoặc cookie httpOnly nếu bạn chọn).
+- [x] **4.3** Guard + strategy (passport-jwt hoặc tương đương).
+- [x] **4.4** DTO + `class-validator` cho mọi body query cần thiết.
+- [x] **4.5** Unit test AuthService; integration test: register → login → gọi route protected.
 
 ---
 
