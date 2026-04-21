@@ -121,10 +121,10 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 9 — Docker “đủ bộ” (tuỳ chọn nhưng cộng điểm)
 
-- [ ] **9.1** `Dockerfile` multi-stage cho **`api`** (build → prod node image).
-- [ ] **9.2** (Tuỳ chọn) build **static `web`** + nginx, hoặc chỉ doc cách host static.
-- [ ] **9.3** Cập nhật `docker-compose.yml` profile **`full`**: `mongo`, `redis`, `api` (+ `web` nếu có).
-- [ ] **9.4** README: lệnh build/run Docker end-to-end; env mẫu cho container.
+- [x] **9.1** `Dockerfile` multi-stage cho **`api`** (build → prod node image).
+- [x] **9.2** (Tuỳ chọn) build **static `web`** + nginx, hoặc chỉ doc cách host static.
+- [x] **9.3** Cập nhật `docker-compose.yml` profile **`full`**: `mongo`, `redis`, `api` (+ `web` nếu có).
+- [x] **9.4** README: lệnh build/run Docker end-to-end; env mẫu cho container.
 
 ---
 

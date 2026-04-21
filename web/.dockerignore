@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+src/**/*.test.tsx
+src/**/*.test.ts
+src/test
+*.md
+.git
+.env
+.env.*

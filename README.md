@@ -47,6 +47,22 @@ cd api && npm install && npm run start:dev
 cd web && npm install && npm run dev
 ```
 
+## Docker — API + web (profile `full`)
+
+Mongo + Redis + **Nest API** + **web tĩnh (nginx)**; nginx proxy `/auth`, `/videos`, `/socket.io` tới container API (FE build với `VITE_API_URL` rỗng = same-origin).
+
+```bash
+cp compose.full.env.example .env   # tùy chọn: chỉnh JWT_SECRET
+docker compose --profile full up -d --build
+```
+
+- **Web:** http://localhost:8080  
+- **API:** http://localhost:3000  
+
+Chỉ **Mongo + Redis** (không build API/web): `docker compose up -d` như trước.
+
+File tham chiếu: [`api/Dockerfile`](./api/Dockerfile), [`web/Dockerfile`](./web/Dockerfile), [`web/nginx.conf`](./web/nginx.conf), [`compose.full.env.example`](./compose.full.env.example).
+
 ## Test & lint
 
 Cần **Node ≥ 20.19** (xem [`.nvmrc`](./.nvmrc)). Từ thư mục từng package:
