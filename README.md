@@ -1,6 +1,6 @@
 # Funny Movies
 
-Ứng dụng web chia sẻ video YouTube: đăng ký / đăng nhập, đăng video, danh sách video đã chia sẻ, và **thông báo real-time** khi có video mới (WebSockets + tác vụ nền — sẽ triển khai trong các commit tiếp theo).
+Ứng dụng web chia sẻ video YouTube: đăng ký / đăng nhập, đăng video, danh sách video đã chia sẻ, và **thông báo real-time** khi có video mới (**Socket.io** + hàng đợi **BullMQ** trên **Redis**).
 
 ## Cấu trúc repo
 
@@ -52,7 +52,9 @@ cd web && npm install && npm run dev
 
 **Auth (API):** `POST /auth/register` (201), `POST /auth/login` (200) — body JSON `{ "email", "password" }`, trả `{ access_token, user }`. `GET /auth/me` cần header `Authorization: Bearer <token>`.
 
-**Video (API):** `POST /videos` (201, Bearer) — body `{ "url": "<YouTube URL hoặc id>" }`; title lấy qua **oEmbed** (fallback nếu lỗi). `GET /videos` — danh sách mới nhất trước, mỗi phần tử có `id` (string), `youtubeVideoId`, `title`, `description`, `sharedByEmail`, `createdAt`. `GET /videos/:id` — một video.
+**Video (API):** `POST /videos` (201, Bearer) — body `{ "url": "<YouTube URL hoặc id>" }`; phản hồi ngay với `title` tạm **`Processing…`**, sau đó job nền gọi **YouTube oEmbed** để cập nhật `title` / `description` (tên kênh qua `author_name`) và phát sự kiện socket (xem dưới). `GET /videos` — danh sách mới nhất trước, mỗi phần tử có `id` (string), `youtubeVideoId`, `title`, `description`, `sharedByEmail`, `createdAt`. `GET /videos/:id` — một video.
+
+**Real-time (Socket.io):** namespace **`/events`** (cùng origin/port với API). Khi bắt tay, gửi JWT qua **`auth: { token: "<access_token>" }`** (khuyến nghị), hoặc query **`?token=`**, hoặc header **`Authorization: Bearer`**. Sau khi job làm giàu video xong, server emit **`video.shared`** tới các client đã xác thực, payload: `{ "videoId", "title", "sharedByEmail" }`.
 
 ## Quy ước code
 

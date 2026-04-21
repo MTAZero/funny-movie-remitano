@@ -1,8 +1,10 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 import { App } from 'supertest/types';
+import { configureApp } from '../src/app-bootstrap';
+import { closeE2eApp } from './e2e-close-app';
 
 interface AuthLoginBody {
   access_token: string;
@@ -44,18 +46,12 @@ describe('Auth (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
-    );
+    configureApp(app);
     await app.init();
   });
 
   afterEach(async () => {
-    await app.close();
+    await closeE2eApp(app);
   });
 
   it('register, login, and GET /auth/me', async () => {

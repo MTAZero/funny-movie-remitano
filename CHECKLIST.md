@@ -91,11 +91,11 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 6 — API: Queue + Socket.io (real-time + “background jobs”)
 
-- [ ] **6.1** Cài **Bull** hoặc **BullMQ** + adapter Redis; dùng `REDIS_URL`.
-- [ ] **6.2** Job sau khi share (vd. fetch title/description từ oEmbed/YouTube API — hoặc tối thiểu placeholder + emit sau job).
-- [ ] **6.3** **Socket.io** gateway Nest; xác thực socket (JWT query/header).
-- [ ] **6.4** Emit tới user đã login: payload **video title** + **email/tên người share**.
-- [ ] **6.5** Test: mock queue hoặc integration với Redis từ Compose.
+- [x] **6.1** Cài **Bull** hoặc **BullMQ** + adapter Redis; dùng `REDIS_URL`.
+- [x] **6.2** Job sau khi share (vd. fetch title/description từ oEmbed/YouTube API — hoặc tối thiểu placeholder + emit sau job).
+- [x] **6.3** **Socket.io** gateway Nest; xác thực socket (JWT query/header).
+- [x] **6.4** Emit tới user đã login: payload **video title** + **email/tên người share**.
+- [x] **6.5** Test: mock queue hoặc integration với Redis từ Compose.
 
 ---
 

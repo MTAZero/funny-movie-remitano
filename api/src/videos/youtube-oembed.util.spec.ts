@@ -1,4 +1,31 @@
-import { fetchYoutubeOEmbedTitle } from './youtube-oembed.util';
+import {
+  fetchYoutubeOembedMetadata,
+  fetchYoutubeOEmbedTitle,
+} from './youtube-oembed.util';
+
+describe('fetchYoutubeOembedMetadata', () => {
+  const originalFetch = global.fetch;
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  it('returns title and author_name as description', async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          title: '  My Title  ',
+          author_name: '  Channel  ',
+        }),
+    });
+
+    await expect(fetchYoutubeOembedMetadata('dQw4w9WgXcQ')).resolves.toEqual({
+      title: 'My Title',
+      description: 'Channel',
+    });
+  });
+});
 
 describe('fetchYoutubeOEmbedTitle', () => {
   const originalFetch = global.fetch;

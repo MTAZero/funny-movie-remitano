@@ -1,15 +1,17 @@
+import { InjectQueue } from '@nestjs/bullmq';
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import type { Queue } from 'bullmq';
 import { Model, Types } from 'mongoose';
 import type { JwtUser } from '../auth/types/jwt-user';
 import { Video, VideoDocument } from './video.schema';
 import type { ShareVideoDto } from './dto/share-video.dto';
+import { VIDEO_ENRICHMENT_QUEUE, VIDEO_TITLE_PENDING } from './video.constants';
 import { extractYoutubeVideoId } from './youtube-video-id.util';
-import { fetchYoutubeOEmbedTitle } from './youtube-oembed.util';
 
 export interface VideoResponseDto {
   id: string;
@@ -24,6 +26,8 @@ export interface VideoResponseDto {
 export class VideosService {
   constructor(
     @InjectModel(Video.name) private readonly videoModel: Model<VideoDocument>,
+    @InjectQueue(VIDEO_ENRICHMENT_QUEUE)
+    private readonly videoEnrichmentQueue: Queue,
   ) {}
 
   async share(dto: ShareVideoDto, user: JwtUser): Promise<VideoResponseDto> {
@@ -34,13 +38,22 @@ export class VideosService {
       );
     }
 
-    const title = await fetchYoutubeOEmbedTitle(youtubeVideoId);
     const doc = await this.videoModel.create({
       youtubeVideoId,
-      title,
+      title: VIDEO_TITLE_PENDING,
       description: '',
       sharedBy: new Types.ObjectId(user.userId),
     });
+
+    await this.videoEnrichmentQueue.add(
+      'enrich',
+      { videoId: doc._id.toString() },
+      {
+        removeOnComplete: true,
+        attempts: 3,
+        backoff: { type: 'exponential', delay: 2000 },
+      },
+    );
 
     return this.toDto(doc, user.email);
   }

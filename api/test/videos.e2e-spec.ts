@@ -1,8 +1,10 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 import { App } from 'supertest/types';
+import { configureApp } from '../src/app-bootstrap';
+import { closeE2eApp } from './e2e-close-app';
 
 interface AuthBody {
   access_token: string;
@@ -44,19 +46,13 @@ describe('Videos (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
-    );
+    configureApp(app);
     await app.init();
   });
 
   afterEach(async () => {
     global.fetch = originalFetch;
-    await app.close();
+    await closeE2eApp(app);
   });
 
   it('POST share then GET list contains new video', async () => {
@@ -81,10 +77,23 @@ describe('Videos (e2e)', () => {
       .send({ url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' })
       .expect(201);
 
-    expect((share.body as { title: string }).title).toBe('E2E Video Title');
+    expect((share.body as { title: string }).title).toBe('Processing…');
     expect((share.body as { youtubeVideoId: string }).youtubeVideoId).toBe(
       'dQw4w9WgXcQ',
     );
+
+    const id = (share.body as { id: string }).id;
+
+    let resolvedTitle = '';
+    for (let i = 0; i < 80; i++) {
+      const one = await request(app.getHttpServer()).get(`/videos/${id}`);
+      resolvedTitle = (one.body as { title: string }).title;
+      if (resolvedTitle === 'E2E Video Title') {
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    expect(resolvedTitle).toBe('E2E Video Title');
 
     const list = await request(app.getHttpServer()).get('/videos').expect(200);
 
@@ -93,10 +102,10 @@ describe('Videos (e2e)', () => {
     expect(items.length).toBeGreaterThanOrEqual(1);
     expect(items[0].sharedByEmail).toBe(email);
 
-    const id = (share.body as { id: string }).id;
     const one = await request(app.getHttpServer())
       .get(`/videos/${id}`)
       .expect(200);
     expect((one.body as { id: string }).id).toBe(id);
+    expect((one.body as { title: string }).title).toBe('E2E Video Title');
   });
 });

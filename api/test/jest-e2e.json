@@ -6,5 +6,12 @@
   "transform": {
     "^.+\\.(t|j)s$": "ts-jest"
   },
-  "setupFilesAfterEnv": ["<rootDir>/jest-setup.ts"]
+  "setupFilesAfterEnv": [
+    "<rootDir>/jest-setup.ts",
+    "<rootDir>/e2e-jest-setup.ts"
+  ],
+  "globalSetup": "<rootDir>/e2e-global-setup.ts",
+  "globalTeardown": "<rootDir>/e2e-global-teardown.ts",
+  "maxWorkers": 1,
+  "forceExit": true
 }

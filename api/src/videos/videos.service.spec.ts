@@ -1,11 +1,12 @@
+import { getQueueToken } from '@nestjs/bullmq';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Types } from 'mongoose';
 import type { JwtUser } from '../auth/types/jwt-user';
+import { VIDEO_ENRICHMENT_QUEUE, VIDEO_TITLE_PENDING } from './video.constants';
 import { Video } from './video.schema';
 import { VideosService } from './videos.service';
-import * as oembed from './youtube-oembed.util';
 import * as ytid from './youtube-video-id.util';
 
 describe('VideosService', () => {
@@ -13,6 +14,7 @@ describe('VideosService', () => {
   let mockCreate: jest.Mock;
   let mockFind: jest.Mock;
   let mockFindById: jest.Mock;
+  let mockQueueAdd: jest.Mock;
 
   const user: JwtUser = {
     userId: new Types.ObjectId().toString(),
@@ -23,6 +25,7 @@ describe('VideosService', () => {
     mockCreate = jest.fn();
     mockFind = jest.fn();
     mockFindById = jest.fn();
+    mockQueueAdd = jest.fn().mockResolvedValue(undefined);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -34,6 +37,10 @@ describe('VideosService', () => {
             find: mockFind,
             findById: mockFindById,
           },
+        },
+        {
+          provide: getQueueToken(VIDEO_ENRICHMENT_QUEUE),
+          useValue: { add: mockQueueAdd },
         },
       ],
     }).compile();
@@ -49,16 +56,13 @@ describe('VideosService', () => {
     expect(mockCreate).not.toHaveBeenCalled();
   });
 
-  it('share creates video and returns dto', async () => {
+  it('share creates video, enqueues enrichment, returns pending title', async () => {
     jest.spyOn(ytid, 'extractYoutubeVideoId').mockReturnValue('dQw4w9WgXcQ');
-    jest
-      .spyOn(oembed, 'fetchYoutubeOEmbedTitle')
-      .mockResolvedValue('Rick Astley');
 
     const saved = {
       _id: new Types.ObjectId(),
       youtubeVideoId: 'dQw4w9WgXcQ',
-      title: 'Rick Astley',
+      title: VIDEO_TITLE_PENDING,
       description: '',
       createdAt: new Date('2020-01-01T00:00:00.000Z'),
     };
@@ -69,10 +73,20 @@ describe('VideosService', () => {
       user,
     );
 
-    expect(mockCreate).toHaveBeenCalled();
+    expect(mockCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        youtubeVideoId: 'dQw4w9WgXcQ',
+        title: VIDEO_TITLE_PENDING,
+      }),
+    );
+    expect(mockQueueAdd).toHaveBeenCalledWith(
+      'enrich',
+      { videoId: saved._id.toString() },
+      expect.objectContaining({ removeOnComplete: true }),
+    );
     expect(result.id).toBe(String(saved._id));
     expect(result.youtubeVideoId).toBe('dQw4w9WgXcQ');
-    expect(result.title).toBe('Rick Astley');
+    expect(result.title).toBe(VIDEO_TITLE_PENDING);
     expect(result.sharedByEmail).toBe(user.email);
   });
 
@@ -121,5 +135,53 @@ describe('VideosService', () => {
     await expect(
       service.findOne(new Types.ObjectId().toString()),
     ).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('findOne returns dto when found', async () => {
+    const oid = new Types.ObjectId();
+    mockFindById.mockReturnValue({
+      populate: jest.fn().mockReturnValue({
+        lean: jest.fn().mockReturnValue({
+          exec: jest.fn().mockResolvedValue({
+            _id: oid,
+            youtubeVideoId: 'vid',
+            title: 'Real title',
+            description: 'Desc',
+            createdAt: new Date('2019-12-31T23:00:00.000Z'),
+            sharedBy: { email: 'owner@example.com' },
+          }),
+        }),
+      }),
+    });
+
+    const r = await service.findOne(oid.toString());
+
+    expect(r.id).toBe(oid.toString());
+    expect(r.title).toBe('Real title');
+    expect(r.sharedByEmail).toBe('owner@example.com');
+    expect(r.createdAt).toBe('2019-12-31T23:00:00.000Z');
+  });
+
+  it('findOne uses empty sharedByEmail and string createdAt when needed', async () => {
+    const oid = new Types.ObjectId();
+    mockFindById.mockReturnValue({
+      populate: jest.fn().mockReturnValue({
+        lean: jest.fn().mockReturnValue({
+          exec: jest.fn().mockResolvedValue({
+            _id: oid,
+            youtubeVideoId: 'vid',
+            title: 'T',
+            description: '',
+            createdAt: '2021-05-05T00:00:00.000Z',
+            sharedBy: null,
+          }),
+        }),
+      }),
+    });
+
+    const r = await service.findOne(oid.toString());
+
+    expect(r.sharedByEmail).toBe('');
+    expect(r.createdAt).toBe('2021-05-05T00:00:00.000Z');
   });
 });
