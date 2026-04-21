@@ -130,14 +130,14 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 10 — README đủ mục đề bài
 
-- [ ] **10.1** Introduction — mục đích, feature chính.
-- [ ] **10.2** Prerequisites — phiên bản Node, Docker.
-- [ ] **10.3** Installation & configuration — clone, `npm install`, `.env`.
-- [ ] **10.4** Database setup — compose, URI, seed/migrate/sync.
-- [ ] **10.5** Running — API + web + chạy test.
-- [ ] **10.6** Docker — compose infra và (nếu có) full stack.
-- [ ] **10.7** Usage — luồng reviewer nên thử (đăng ký → share → thông báo).
-- [ ] **10.8** Troubleshooting — port, CORS, Mongo refused, Redis, JWT.
+- [x] **10.1** Introduction — mục đích, feature chính.
+- [x] **10.2** Prerequisites — phiên bản Node, Docker.
+- [x] **10.3** Installation & configuration — clone, `npm install`, `.env`.
+- [x] **10.4** Database setup — compose, URI, seed/migrate/sync.
+- [x] **10.5** Running — API + web + chạy test.
+- [x] **10.6** Docker — compose infra và (nếu có) full stack.
+- [x] **10.7** Usage — luồng reviewer nên thử (đăng ký → share → thông báo).
+- [x] **10.8** Troubleshooting — port, CORS, Mongo refused, Redis, JWT.
 
 ---
 
