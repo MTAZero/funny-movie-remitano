@@ -4,7 +4,7 @@ Monorepo: **`api/`** (NestJS) + **`web/`** (React, Vite, TypeScript). Ngôn ng�
 
 ## Runtime & tooling
 
-- **Node.js:** `>= 20.11` (Nest CLI 11 và toolchain hiện tại yêu cầu). Dùng file [`.nvmrc`](./.nvmrc) nếu dùng nvm/fnm.
+- **Node.js:** `>= 20.19` (Mongoose 9, MongoDB driver, `mongodb-memory-server` trong test; Nest CLI 11). Dùng [`.nvmrc`](./.nvmrc) với nvm/fnm.
 - **Package manager:** **npm** (mỗi app có `package.json` riêng).
 - **Formatter / linter:** tuân theo cấu hình có sẵn trong từng package (`api/`: Prettier + ESLint; `web/`: ESLint theo template Vite).
 

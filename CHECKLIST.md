@@ -40,7 +40,7 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 1 — Môi trường & repo
 
-- [x] **1.1** Cài **Node ≥ 20.11** (dùng `.nvmrc`; `node -v` kiểm tra).
+- [x] **1.1** Cài **Node ≥ 20.19** (dùng `.nvmrc`; `node -v` kiểm tra).
 - [x] **1.2** Cài **Docker Desktop** (hoặc Docker Engine + Compose V2); `docker compose version` chạy được.
 - [x] **1.3** Clone / mở repo; `git status` sạch trước khi bắt đầu feature branch (tuỳ team; có thể làm trên `main` nếu solo).
 - [x] **1.4** Đọc `CODING_CONVENTIONS.md` và `PLAN.md` (bản tóm tắt kiến trúc).
@@ -60,12 +60,12 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 3 — API: MongoDB + schema domain
 
-- [ ] **3.1** Cài **@nestjs/mongoose** (hoặc Prisma Mongo — chốt một đường).
-- [ ] **3.2** `MongooseModule.forRootAsync` đọc `MONGODB_URI` từ `ConfigModule`.
-- [ ] **3.3** Schema **User** (email unique, password hash, timestamps).
-- [ ] **3.4** Schema **Video** (`youtubeVideoId`, `title`, `description`, ref user share, `createdAt`).
+- [x] **3.1** Cài **@nestjs/mongoose** (hoặc Prisma Mongo — chốt một đường).
+- [x] **3.2** `MongooseModule.forRootAsync` đọc `MONGODB_URI` từ `ConfigModule`.
+- [x] **3.3** Schema **User** (email unique, password hash, timestamps).
+- [x] **3.4** Schema **Video** (`youtubeVideoId`, `title`, `description`, ref user share, `createdAt`).
 - [ ] **3.5** Seed tối thiểu (script npm hoặc doc `mongosh`) nếu cần dữ liệu demo.
-- [ ] **3.6** Unit test nhẹ cho helper parse YouTube URL (nếu tách module).
+- [x] **3.6** Unit test nhẹ cho helper parse YouTube URL (nếu tách module).
 
 ---
 

@@ -25,7 +25,7 @@ Gợi ý **profile** (Compose) nếu muốn tách: `docker compose --profile dev
 
 ## Giai đoạn 0 — Chuẩn bị
 
-1. Xác nhận **Node ≥ 20.11** (`nvm use` / `.nvmrc`).
+1. Xác nhận **Node ≥ 20.19** (`nvm use` / `.nvmrc`; toolchain Mongo/Mongoose hiện tại).
 2. Cài **Docker Desktop** (hoặc Docker Engine + Compose plugin) — bắt buộc cho luồng DB/Redis ở trên.
 3. Chạy **`docker compose up -d`** (mongo; + redis khi đã có trong file) → kiểm tra **`27017`** (và `6379`) mở trên `localhost`.
 4. Copy **`.env.example` → `api/.env`** (không commit) và chỉnh **`MONGODB_URI`** trùng với service `mongo` trong Compose.

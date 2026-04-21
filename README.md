@@ -11,7 +11,7 @@
 
 ## Yêu cầu môi trường
 
-- **Node.js** ≥ **20.11** (xem [`.nvmrc`](./.nvmrc))
+- **Node.js** ≥ **20.19** (xem [`.nvmrc`](./.nvmrc); cần cho **Mongoose 9** / **mongodb-memory-server** khi chạy test)
 - **npm** (đi kèm Node)
 - **Docker Desktop** (hoặc Docker Engine + Compose V2) — để chạy MongoDB và Redis qua [`docker-compose.yml`](./docker-compose.yml)
 
@@ -34,6 +34,8 @@ Cấu hình API:
 cd api && cp .env.example .env
 # Chỉnh MONGODB_URI / REDIS_URL nếu bạn đổi port hoặc bật auth Mongo sau này
 ```
+
+API nạp `.env` bằng `@nestjs/config` và kết nối MongoDB qua `MONGODB_URI` — **bật** `docker compose` trước khi `npm run start:dev` để tránh lỗi kết nối.
 
 ## Lệnh nhanh
 
@@ -58,6 +60,7 @@ Xem [CHECKLIST.md](./CHECKLIST.md) (ô đánh dấu + bảng Docker Compose).
 
 ## Troubleshooting
 
+- **`Using NodeJS below 20.19.0`** khi chạy `npm test` trong `api/`: cài và chọn Node ≥ **20.19** (vd. `nvm use` theo [`.nvmrc`](./.nvmrc)); cảnh báo đến từ `mongodb-memory-server`, không phải lỗi test.
 - **Connection refused** tới Mongo/Redis: chạy `docker compose up -d` từ root repo; đợi healthcheck xong (`docker compose ps`).
 - **Port đã được dùng** (`27017`, `6379`): đổi map port trong `docker-compose.yml` và cập nhật `MONGODB_URI` / `REDIS_URL` trong `api/.env`.
 - **Reset dữ liệu DB/Redis local**: `docker compose down -v` (xoá cả named volumes; mất hết dữ liệu trong mongo/redis_data).
