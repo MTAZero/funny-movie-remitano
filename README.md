@@ -47,6 +47,15 @@ cd api && npm install && npm run start:dev
 cd web && npm install && npm run dev
 ```
 
+## Test & lint
+
+Cần **Node ≥ 20.19** (xem [`.nvmrc`](./.nvmrc)). Từ thư mục từng package:
+
+| Package | Lint | Unit tests | Ghi chú |
+|--------|------|------------|---------|
+| **api** | `cd api && npm run lint` | `cd api && npm run test` | E2E HTTP (Jest + Supertest): `cd api && npm run test:e2e` — cần Mongo/Redis (Compose) phù hợp env test. |
+| **web** | `cd web && npm run lint` | `cd web && npm run test` | Vitest + Testing Library + jsdom; watch: `cd web && npm run test:watch`. **Coverage:** `cd web && npm run test:cov` → báo cáo terminal + `web/coverage/index.html` (mở bằng trình duyệt). |
+
 - API mặc định (Nest): `http://localhost:3000` (có thể đổi trong `api`).
 - Vite dev server: URL in ra terminal (thường `http://localhost:5173`).
 

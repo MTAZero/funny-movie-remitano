@@ -113,9 +113,9 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 8 — Test & chất lượng
 
-- [ ] **8.1** API: đủ unit + integration theo đề (Jest đã có sẵn trong Nest).
-- [ ] **8.2** Web: Vitest + RTL cho vài component/hook quan trọng.
-- [ ] **8.3** `npm run lint` / `npm run test` pass ở `api` và `web` (ghi script trong README).
+- [x] **8.1** API: đủ unit + integration theo đề (Jest đã có sẵn trong Nest).
+- [x] **8.2** Web: Vitest + RTL cho vài component/hook quan trọng.
+- [x] **8.3** `npm run lint` / `npm run test` pass ở `api` và `web` (ghi script trong README).
 
 ---
 
