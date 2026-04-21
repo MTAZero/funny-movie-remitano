@@ -17,6 +17,11 @@ export class Video {
 
   @Prop({ type: Types.ObjectId, ref: User.name, required: true })
   sharedBy: Types.ObjectId;
+
+  /** Set by `{ timestamps: true }` — declared for typing. */
+  createdAt?: Date;
+
+  updatedAt?: Date;
 }
 
 export const VideoSchema = SchemaFactory.createForClass(Video);

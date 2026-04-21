@@ -81,11 +81,11 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 5 — API: Video (REST)
 
-- [ ] **5.1** `POST` share video (URL YouTube) → validate → lưu → trả DTO (id dạng string cho FE).
-- [ ] **5.2** `GET` danh sách video (sort mới nhất); populate email người share.
-- [ ] **5.3** (Tuỳ chọn) `GET` một video theo id.
-- [ ] **5.4** **Không** làm vote — đúng đề bài.
-- [ ] **5.5** Integration test: share → list có bản ghi mới.
+- [x] **5.1** `POST` share video (URL YouTube) → validate → lưu → trả DTO (id dạng string cho FE).
+- [x] **5.2** `GET` danh sách video (sort mới nhất); populate email người share.
+- [x] **5.3** (Tuỳ chọn) `GET` một video theo id.
+- [x] **5.4** **Không** làm vote — đúng đề bài.
+- [x] **5.5** Integration test: share → list có bản ghi mới.
 
 ---
 

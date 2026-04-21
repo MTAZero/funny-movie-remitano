@@ -52,6 +52,8 @@ cd web && npm install && npm run dev
 
 **Auth (API):** `POST /auth/register` (201), `POST /auth/login` (200) — body JSON `{ "email", "password" }`, trả `{ access_token, user }`. `GET /auth/me` cần header `Authorization: Bearer <token>`.
 
+**Video (API):** `POST /videos` (201, Bearer) — body `{ "url": "<YouTube URL hoặc id>" }`; title lấy qua **oEmbed** (fallback nếu lỗi). `GET /videos` — danh sách mới nhất trước, mỗi phần tử có `id` (string), `youtubeVideoId`, `title`, `description`, `sharedByEmail`, `createdAt`. `GET /videos/:id` — một video.
+
 ## Quy ước code
 
 Xem [CODING_CONVENTIONS.md](./CODING_CONVENTIONS.md).
