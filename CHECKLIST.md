@@ -40,10 +40,10 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 1 — Môi trường & repo
 
-- [ ] **1.1** Cài **Node ≥ 20.11** (dùng `.nvmrc`; `node -v` kiểm tra).
-- [ ] **1.2** Cài **Docker Desktop** (hoặc Docker Engine + Compose V2); `docker compose version` chạy được.
-- [ ] **1.3** Clone / mở repo; `git status` sạch trước khi bắt đầu feature branch (tuỳ team; có thể làm trên `main` nếu solo).
-- [ ] **1.4** Đọc `CODING_CONVENTIONS.md` và `PLAN.md` (bản tóm tắt kiến trúc).
+- [x] **1.1** Cài **Node ≥ 20.11** (dùng `.nvmrc`; `node -v` kiểm tra).
+- [x] **1.2** Cài **Docker Desktop** (hoặc Docker Engine + Compose V2); `docker compose version` chạy được.
+- [x] **1.3** Clone / mở repo; `git status` sạch trước khi bắt đầu feature branch (tuỳ team; có thể làm trên `main` nếu solo).
+- [x] **1.4** Đọc `CODING_CONVENTIONS.md` và `PLAN.md` (bản tóm tắt kiến trúc).
 
 ---
 
