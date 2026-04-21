@@ -13,11 +13,32 @@
 
 - **Node.js** ≥ **20.11** (xem [`.nvmrc`](./.nvmrc))
 - **npm** (đi kèm Node)
+- **Docker Desktop** (hoặc Docker Engine + Compose V2) — để chạy MongoDB và Redis qua [`docker-compose.yml`](./docker-compose.yml)
+
+## Cơ sở dữ liệu (Docker Compose)
+
+Infra dùng project name **`funny-movie`** (`mongo` + `redis`). **MongoDB trong file compose hiện không bật auth** — chỉ phù hợp dev local; đừng expose port 27017 ra mạng không tin cậy.
+
+```bash
+# Từ thư mục gốc repo
+docker compose up -d
+docker compose ps   # mongo / redis nên healthy sau vài giây
+```
+
+Cấu hình API:
+
+- Trong **git** chỉ có **`api/.env.example`** (mẫu, không chứa secret thật).
+- File **`api/.env`** dùng khi chạy máy bạn — **không commit** (đã nằm trong `.gitignore`). Sau khi clone: `cp api/.env.example api/.env` rồi chỉnh nếu cần.
+
+```bash
+cd api && cp .env.example .env
+# Chỉnh MONGODB_URI / REDIS_URL nếu bạn đổi port hoặc bật auth Mongo sau này
+```
 
 ## Lệnh nhanh
 
 ```bash
-# API
+# API (bật docker compose trước khi API cần DB/Redis)
 cd api && npm install && npm run start:dev
 
 # Web
@@ -34,6 +55,12 @@ Xem [CODING_CONVENTIONS.md](./CODING_CONVENTIONS.md).
 ## Triển khai từng bước
 
 Xem [CHECKLIST.md](./CHECKLIST.md) (ô đánh dấu + bảng Docker Compose).
+
+## Troubleshooting
+
+- **Connection refused** tới Mongo/Redis: chạy `docker compose up -d` từ root repo; đợi healthcheck xong (`docker compose ps`).
+- **Port đã được dùng** (`27017`, `6379`): đổi map port trong `docker-compose.yml` và cập nhật `MONGODB_URI` / `REDIS_URL` trong `api/.env`.
+- **Reset dữ liệu DB/Redis local**: `docker compose down -v` (xoá cả named volumes; mất hết dữ liệu trong mongo/redis_data).
 
 ## Trạng thái
 

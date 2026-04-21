@@ -49,12 +49,12 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 2 — Docker Compose chỉ infra (Mongo + Redis)
 
-- [ ] **2.1** Tạo `docker-compose.yml` root với service **`mongo`**: port `27017`, named volume, biến/init phù hợp (auth dev hoặc không auth — **ghi rõ trong README**).
-- [ ] **2.2** Thêm service **`redis`**: port `6379`.
-- [ ] **2.3** (Tuỳ chọn) **healthcheck** cho `mongo`/`redis` và `depends_on` + condition để API sau này chờ DB sẵn sàng.
-- [ ] **2.4** Chạy `docker compose up -d` → kiểm tra `docker compose ps` (containers healthy/running).
-- [ ] **2.5** Tạo **`api/.env.example`**: `MONGODB_URI`, `REDIS_URL`, `JWT_SECRET` (placeholder), v.v.; copy thành `api/.env` (gitignored).
-- [ ] **2.6** Ghi vào README đoạn: “Bật DB: `docker compose up -d`” và Troubleshooting (port trùng, `down -v`).
+- [x] **2.1** Tạo `docker-compose.yml` root với service **`mongo`**: port `27017`, named volume, biến/init phù hợp (auth dev hoặc không auth — **ghi rõ trong README**).
+- [x] **2.2** Thêm service **`redis`**: port `6379`.
+- [x] **2.3** (Tuỳ chọn) **healthcheck** cho `mongo`/`redis` và `depends_on` + condition để API sau này chờ DB sẵn sàng.
+- [x] **2.4** Chạy `docker compose up -d` → kiểm tra `docker compose ps` (containers healthy/running).
+- [x] **2.5** Tạo **`api/.env.example`**: `MONGODB_URI`, `REDIS_URL`, `JWT_SECRET` (placeholder), v.v.; copy thành `api/.env` (gitignored).
+- [x] **2.6** Ghi vào README đoạn: “Bật DB: `docker compose up -d`” và Troubleshooting (port trùng, `down -v`).
 
 ---
 
