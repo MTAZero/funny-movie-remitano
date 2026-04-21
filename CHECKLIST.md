@@ -101,13 +101,13 @@ Mục tiêu: **một `docker-compose.yml` ở root** cho môi trường dev/revi
 
 ## Bước 7 — Web (React + Vite + TS)
 
-- [ ] **7.1** Router: `/`, `/login`, `/register`, `/share` (protected).
-- [ ] **7.2** UI guest: form login/register (wireframe).
-- [ ] **7.3** UI logged-in: header welcome, Share, Logout.
-- [ ] **7.4** Danh sách video: iframe YouTube + title + shared by + description (**không** vote).
-- [ ] **7.5** Trang share: nhập URL → POST API → feedback lỗi/loading.
-- [ ] **7.6** Toast/banner khi nhận sự kiện socket.
-- [ ] **7.7** Cấu hình **CORS** / base URL API (`VITE_API_URL`); dev proxy nếu cần.
+- [x] **7.1** Router: `/`, `/login`, `/register`, `/share` (protected).
+- [x] **7.2** UI guest: form login/register (wireframe).
+- [x] **7.3** UI logged-in: header welcome, Share, Logout.
+- [x] **7.4** Danh sách video: iframe YouTube + title + shared by + description (**không** vote).
+- [x] **7.5** Trang share: nhập URL → POST API → feedback lỗi/loading.
+- [x] **7.6** Toast/banner khi nhận sự kiện socket.
+- [x] **7.7** Cấu hình **CORS** / base URL API (`VITE_API_URL`); dev proxy nếu cần.
 
 ---
 

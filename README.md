@@ -50,6 +50,11 @@ cd web && npm install && npm run dev
 - API mặc định (Nest): `http://localhost:3000` (có thể đổi trong `api`).
 - Vite dev server: URL in ra terminal (thường `http://localhost:5173`).
 
+**Web (React):** router `/`, `/login`, `/register`, `/share` (trang share cần đăng nhập). JWT lưu `localStorage`; sau khi đăng nhập, kết nối Socket.io tới namespace `/events` và hiện banner khi nhận `video.shared`.
+
+- **CORS:** API đọc `CORS_ORIGIN` (mặc định `http://localhost:5173` nếu không set). Thêm origin production khi deploy (phân tách bằng dấu phẩy nếu cần).
+- **`VITE_API_URL`:** Trong `web/` copy [`web/.env.example`](./web/.env.example) → `.env.local`. Mặc định code dùng `http://localhost:3000` (gọi thẳng API + CORS). Để dùng **proxy Vite** (tránh CORS ở dev): đặt `VITE_API_URL=` rỗng trong `.env.local` — `vite.config.ts` proxy `/auth`, `/videos`, `/socket.io` tới port API.
+
 **Auth (API):** `POST /auth/register` (201), `POST /auth/login` (200) — body JSON `{ "email", "password" }`, trả `{ access_token, user }`. `GET /auth/me` cần header `Authorization: Bearer <token>`.
 
 **Video (API):** `POST /videos` (201, Bearer) — body `{ "url": "<YouTube URL hoặc id>" }`; phản hồi ngay với `title` tạm **`Processing…`**, sau đó job nền gọi **YouTube oEmbed** để cập nhật `title` / `description` (tên kênh qua `author_name`) và phát sự kiện socket (xem dưới). `GET /videos` — danh sách mới nhất trước, mỗi phần tử có `id` (string), `youtubeVideoId`, `title`, `description`, `sharedByEmail`, `createdAt`. `GET /videos/:id` — một video.
@@ -73,7 +78,7 @@ Xem [CHECKLIST.md](./CHECKLIST.md) (ô đánh dấu + bảng Docker Compose).
 
 ## Trạng thái
 
-Đang khởi tạo: skeleton Nest + React/Vite; README đầy đủ (Docker, DB, test, troubleshooting) sẽ được bổ sung theo đề bài Remitano.
+API + web app chức năng chính (auth, share video, danh sách, thông báo socket); README và checklist cập nhật dần theo đề bài Remitano.
 
 ## Giấy phép
 
